@@ -11,7 +11,7 @@
 					<!-- Post title-->
 					<h1 class="fw-bolder mb-1">{{ post.title }}</h1>
 					<!-- Post meta content-->
-					<div class="text-muted fst-italic mb-2">Posted {{ post.created_at | timesince }} ago by <a href="#" class="text-dark text-decoration-none">{{ post.author }}</a></div>
+					<div class="text-muted fst-italic mb-2">Posted {{ post.created_at | timesince }} ago | <span class="text-primary">{{ post.author }}</span></div>
 					<!-- Post category-->
 					<a class="badge bg-warning text-decoration-none text-light" href="#!">{{ post.category }}</a>
 				</header>

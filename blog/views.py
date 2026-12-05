@@ -1,3 +1,4 @@
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 
@@ -17,6 +18,22 @@ def home(request):
     )
     context = {"featured_post": featured_post, "posts": posts}
     return render(request, "home.html", context)
+
+
+def all_posts(request):
+    posts_list = (
+        Blog.objects.select_related("author").filter(status=1).order_by("-updated_at")
+    )
+
+    paginator = Paginator(posts_list, 25)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    context = {
+        "page_obj": page_obj,
+        "posts": page_obj.object_list,
+    }
+
+    return render(request, "all_posts.html", context)
 
 
 def posts_by_category(request, category_id):
