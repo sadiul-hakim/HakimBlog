@@ -239,7 +239,13 @@ JAZZMIN_SETTINGS = {
             "url": "admin:core_setting_changeList",
             "permissions": ["auth.view_user"],
             "icon": "",
-        }
+        },
+        {
+            "name": "Logs",
+            "url": "/admin/logs/",
+            "permissions": ["auth.view_user"],
+            "icon": "fas fa-file-alt",
+        },
     ],
     "icons": {},
     "changeform_format": "horizontal_tabs",
