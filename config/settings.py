@@ -4,14 +4,41 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+######### Development section ##########
+# X_FRAME_OPTIONS = "SAMEORIGIN"
+# # Production security settings
+# DEBUG = True
 
-# SECURITY WARNING: keep the secret key used in production secret!
+# # Generate a strong secret key
+# SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
+
+######### Development section ###########
+
+######### Deploy section ###########
+
+# Production security settings
+DEBUG = False
+
+# Generate a strong secret key
 SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# HTTPS settings
+SECURE_SSL_REDIRECT = True
+
+SECURE_HSTS_SECONDS = 31536000  # 1 year
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# Enable preload only if you understand its implications
+# SECURE_HSTS_PRELOAD = True
+
+# Secure cookies
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+# Prevent clickjacking
+X_FRAME_OPTIONS = "DENY"
+
+######### Deploy section ends ###########
+
 
 ALLOWED_HOSTS = ["*"]
 
@@ -407,7 +434,6 @@ LOGGING = {
     },
 }
 
-X_FRAME_OPTIONS = "SAMEORIGIN"
 
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "/"
