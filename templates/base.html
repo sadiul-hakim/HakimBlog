@@ -22,15 +22,25 @@
 						<a class="blog-header-logo text-dark" href="/">{{setting.site_name}}</a>
 					</div>
 					<form class="col-7 d-flex justify-content-center align-items-center" action="{% url 'posts_by_search' %}">
-							<div class="input-group">
-								<input type="search" class="form-control" placeholder="Search Blog Post" aria-label="Search Blog Post" aria-describedby="button-addon2" name="text" {% if text %} value="{{text}}" 
-								{% endif %}/>
-								<button class="btn btn-outline-secondary" type="submit" id="button-addon2">Search</button>
-							</div>
+						<div class="input-group">
+							<input type="search" class="form-control" placeholder="Search Blog Post" aria-label="Search Blog Post" aria-describedby="button-addon2" name="text" {% if text %} value="{{text}}"
+							{% endif %}/>
+							<button class="btn btn-outline-secondary" type="submit" id="button-addon2">Search</button>
+						</div>
 					</form>
 					<div class="col-2 d-flex justify-content-end align-items-center">
-						<a class="btn btn-sm btn-warning" href="#">Login</a> &nbsp;
-						<a class="btn btn-sm btn-outline-secondary" href="#">Register</a>
+						
+						{% if user.is_authenticated %}
+							<span class="text-muted me-2">{{user}}</span>
+							<form method="post" action="{% url 'logout' %}" class="d-inline">
+								{% csrf_token %}
+								<button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+							</form>
+						{% else %}
+							<a class="btn btn-sm btn-warning" href="{% url 'login' %}">Login</a> &nbsp;
+							<a class="btn btn-sm btn-outline-secondary" href="{% url 'register' %}">Register</a>
+						{% endif %}
+						
 					</div>
 				</div>
 			</header>

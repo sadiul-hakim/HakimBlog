@@ -22,6 +22,7 @@ INTERNAL_IPS = [
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -32,8 +33,11 @@ INSTALLED_APPS = [
     "django_ckeditor_5",
     "mamood_django_admin_log_viewer",
     "django_select2",
+    "crispy_forms",
+    "crispy_bootstrap5",
     "blog",
     "core",
+    "security",
 ]
 
 MIDDLEWARE = [
@@ -47,6 +51,8 @@ MIDDLEWARE = [
     "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
 
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
 ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [
@@ -185,6 +191,66 @@ CKEDITOR_5_CONFIGS = {
     }
 }
 CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"
+
+JAZZMIN_SETTINGS = {
+    "site_title": "Hakim Blog",
+    "site_header": "Hakim Blog",
+    "site_brand": "Hakim Blog",
+    "welcome_sign": "Welcome to Hakim Blog Dashboard",
+    "order_with_respect_to": [],
+    "custom_css": "css/jazzmin-custom.css",
+    # "site_icon": "images/fav.png",
+    # "site_logo": "images/logo.png",
+    # "login_logo": "images/login_logo.png",
+    "show_theme_chooser": True,
+    "language_chooser": False,
+    "topmenu_links": [
+        {
+            "name": "Settings",
+            "url": "admin:core_setting_changeList",
+            "permissions": ["auth.view_user"],
+            "icon": "fa-solid fa-sticky-note",
+        }
+    ],
+    "icons": {},
+    "changeform_format": "horizontal_tabs",
+    "show_ui_builder": False,
+    "related_modal_active": True,
+    "copyright": "Sadi ul Hakim",
+    "search_model": ["blog.Blog"],
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "navbar_small_text": False,
+    "footer_small_text": False,
+    "body_small_text": False,
+    "brand_small_text": False,
+    "brand_colour": "navbar-dark",
+    "accent": "accent-primary",
+    "navbar": "navbar-white navbar-light",
+    "no_navbar_border": False,
+    "navbar_fixed": True,
+    "layout_boxed": False,
+    "footer_fixed": False,
+    "sidebar_fixed": True,
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+    "sidebar_nav_child_indent": True,
+    "sidebar_nav_compact_style": False,
+    "sidebar_nav_legacy_style": False,
+    "sidebar_nav_flat_style": False,
+    "theme": "sandstone",
+    "dark_mode_theme": None,
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    },
+}
 
 # Cache configuration for django-select2 and general caching
 CACHES = {
@@ -342,3 +408,7 @@ LOGGING = {
 }
 
 X_FRAME_OPTIONS = "SAMEORIGIN"
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/auth/login"
