@@ -1,3 +1,4 @@
+from auditlog.registry import auditlog
 from django.contrib.auth.models import User
 from django.db import models
 from django_ckeditor_5.fields import CKEditor5Field
@@ -37,3 +38,7 @@ class Blog(models.Model):
 
     def __str__(self):
         return f"{self.title} by {self.author}"
+
+
+auditlog.register(Category)
+auditlog.register(Blog)
