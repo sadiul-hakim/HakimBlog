@@ -10,6 +10,7 @@ urlpatterns = [
     path("select2/", include("django_select2.urls")),
     path("", include("blog.urls")),
     path("auth/", include("security.urls")),
+    path("dashboard/", include("dashboard.urls")),
 ] + debug_toolbar_urls()
 
 if settings.DEBUG:

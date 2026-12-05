@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     "blog",
     "core",
     "security",
+    "dashboard",
 ]
 
 MIDDLEWARE = [
