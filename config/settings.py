@@ -238,7 +238,7 @@ JAZZMIN_SETTINGS = {
             "name": "Settings",
             "url": "admin:core_setting_changeList",
             "permissions": ["auth.view_user"],
-            "icon": "fa-solid fa-sticky-note",
+            "icon": "",
         }
     ],
     "icons": {},
@@ -246,7 +246,7 @@ JAZZMIN_SETTINGS = {
     "show_ui_builder": False,
     "related_modal_active": True,
     "copyright": "Sadi ul Hakim",
-    "search_model": ["blog.Blog"],
+    "search_model": ["blog.Blog", "auditlog.LogEntry"],
 }
 
 JAZZMIN_UI_TWEAKS = {
