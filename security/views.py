@@ -1,9 +1,6 @@
 from django.contrib import auth
 from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import redirect, render
-
-from core.utils import is_manager_or_editor
-
 from .forms import RegistrationForm
 
 
@@ -38,9 +35,6 @@ def login(request):
             user = auth.authenticate(username=username, password=password)
             if user is not None:
                 auth.login(request, user)
-
-            if is_manager_or_editor:
-                return redirect("dashboard")
             return redirect("home")
     else:
         form = AuthenticationForm()

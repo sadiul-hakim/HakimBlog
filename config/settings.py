@@ -66,7 +66,6 @@ INSTALLED_APPS = [
     "blog",
     "core",
     "security",
-    "dashboard",
 ]
 
 MIDDLEWARE = [
@@ -96,6 +95,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "blog.context_processors.get_categories",
+                "blog.context_processors.get_dashboard_home_data",
                 "core.context_processors.get_settings",
                 "core.context_processors.get_links",
             ],

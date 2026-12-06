@@ -1,0 +1,52 @@
+{% extends 'admin/index.html' %}
+{% load group_tags %}
+{% block extrahead %}
+	{{ block.super }}
+{% endblock %}
+{% block content %}
+	<div class="row">
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-header d-flex justify-content-center align-items-center">
+					ALL CATEGORIES
+				</div>
+				<div class="card-body d-flex justify-content-center align-items-center">
+					<a class="lead" href="{% url 'admin:blog_category_changelist' %}">{{widgets.categories}}</a>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-3">
+			<div class="card">
+				<div class="card-header d-flex justify-content-center align-items-center">
+					ALL POST
+				</div>
+				<div class="card-body d-flex justify-content-center align-items-center">
+					<a class="lead" href="{% url 'admin:blog_blog_changelist' %}"> {{widgets.blogs}}</a>
+				</div>
+			</div>
+		</div>
+		{% if user|has_group:"Manager" %}
+			<div class="col-md-3">
+				<div class="card">
+					<div class="card-header d-flex justify-content-center align-items-center">
+						ALL USERS
+					</div>
+					<div class="card-body d-flex justify-content-center align-items-center">
+						<a class="lead" href="{% url 'admin:auth_user_changelist' %}"> {{widgets.users}}</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-3">
+				<div class="card">
+					<div class="card-header d-flex justify-content-center align-items-center">
+						ALL LOG ENTRIES
+					</div>
+					<div class="card-body d-flex justify-content-center align-items-center">
+						<a class="lead" href="{% url 'admin:auditlog_logentry_changelist' %}"> {{widgets.log_entries}}</a>
+					</div>
+				</div>
+			</div>
+			
+		{% endif %}
+	</div>
+{% endblock %}

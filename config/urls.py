@@ -5,12 +5,11 @@ from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path("dashboard/", admin.site.urls),
     path("ckeditor5/", include("django_ckeditor_5.urls")),
     path("select2/", include("django_select2.urls")),
     path("", include("blog.urls")),
     path("auth/", include("security.urls")),
-    path("dashboard/", include("dashboard.urls")),
 ] + debug_toolbar_urls()
 
 if settings.DEBUG:
