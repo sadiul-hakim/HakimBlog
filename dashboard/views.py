@@ -15,7 +15,8 @@ def dashboard(request):
             "categories": Category.objects.count(),
             "blogs": Blog.objects.count(),
             "users": User.objects.count() if is_manager(request.user) else None,
-        }
+        },
+        "categories": Category.objects.all(),
     }
 
     return render(request, "dashboard/dashboard.html", context)
