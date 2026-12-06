@@ -22,8 +22,9 @@
 				<p class="fs-5 mb-4">{{ post.short_description }}</p>
 				<p class="fs-5 mb-4">{{ post.blog_body | safe }}</p>
 				<!-- Comments -->
-				<h4>Comments ({{ comment_count }})</h4>
+				
 				{% if comments %}
+					<h4>Comments ({{ comment_count }})</h4>
 					{% for comment in comments %}
 						<div class="card mt-1">
 							<div class="card-body">
@@ -36,7 +37,7 @@
 						</div>
 					{% endfor %}
 				{% else %}
-					No comments yet.
+					<span class="text-warning lead">No comments yet.</span>
 				{% endif %}
 				<br>
 				<div class="form-group">
@@ -49,7 +50,7 @@
 							</div>
 						</form>
 					{% else %}
-						<p>Please <span><a href="#">login</a></span> to write a comment!</p>
+						<p>Please <span><a href="{% url 'login' %}">login</a></span> to write a comment!</p>
 					{% endif %}
 				</div>
 			</section>
@@ -68,7 +69,7 @@
 							<div class="card-body">
 								<h3><a class="text-dark text-decoration-none" href="{% url 'post' post.slug %}">{{post.title}}</a></h3>
 								<small class="mb-1 text-muted">{{post.created_at | timesince }} ago | {{post.author}}</small>
-								<p class="card-text">{{post.short_description | truncatewords:30}}</p>
+								<p class="card-text">{{post.short_description | truncatewords:30}}<a href="{% url 'post' post.slug %}">More</a></p>
 							</div>
 						</div>
 					{% endfor %}

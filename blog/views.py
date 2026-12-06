@@ -58,6 +58,7 @@ def posts_by_search(request):
 
 
 def post(request, slug):
+    print(request.user)
     post = get_object_or_404(
         Blog.objects.select_related("author", "category"), slug=slug
     )
@@ -69,4 +70,4 @@ def post(request, slug):
     )
 
     context = {"post": post, "related_posts": related_posts}
-    return render(render, "post.html", context)
+    return render(request, "post.html", context)
