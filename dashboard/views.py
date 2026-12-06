@@ -3,25 +3,18 @@ from django.contrib.auth.models import User
 from django.shortcuts import render
 
 from blog.models import Blog, Category
-
-
-def manager_or_editor(user):
-    return user.groups.filter(name__in=["Manager", "Editor"]).exists()
+from core.utils import is_manager, is_manager_or_editor
 
 
 # Create your views here.
 @login_required(login_url="login")
-@user_passes_test(manager_or_editor)
+@user_passes_test(is_manager_or_editor)
 def dashboard(request):
-    category_count = Category.objects.all().count()
-    blog_count = Blog.objects.all().count()
-    user_count = User.objects.all().count()
-
     context = {
         "dashboard": {
-            "categories": category_count,
-            "blogs": blog_count,
-            "users": user_count,
+            "categories": Category.objects.count(),
+            "blogs": Blog.objects.count(),
+            "users": User.objects.count() if is_manager(request.user) else None,
         }
     }
 
