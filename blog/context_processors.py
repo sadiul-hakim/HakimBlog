@@ -1,5 +1,6 @@
-from django.contrib.auth.models import User
 from auditlog.models import LogEntry
+from django.contrib.auth.models import User
+
 from .models import Blog, Category
 
 

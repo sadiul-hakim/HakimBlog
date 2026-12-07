@@ -22,7 +22,7 @@
 					<div class="card border-0" >
 						<div class="card-body">
 							<h3><a class="text-dark text-decoration-none" href="{% url 'post' post.slug %}">{{post.title}}</a></h3>
-							<small class="mb-1 text-muted">{{post.created_at | timesince }} ago | <span class="text-primary">{{post.author}}</span></small>
+							<small class="mb-1 text-muted">{{post.created_at | timesince }} ago</small>
 							<p class="card-text">{{post.short_description | truncatewords:70}}<a href="{% url 'post' post.slug %}">More</a></p>
 						</div>
 					</div>
@@ -38,7 +38,7 @@
 					<div class="blog-post">
 						<div class="bg-light p-2">
 							<h3 class="blog-post-title"><a href="{% url 'post' post.slug %}" class="text-dark text-decoration-none">{{post.title}}</a></h3>
-							<p class="blog-post-meta">{{post.created_at | timesince}} ago | <span class="text-primary">{{post.author}}</span></p>
+							<p class="blog-post-meta">{{post.created_at | timesince}} ago</p>
 						</div>
 						<div class="p-2">
 							{{post.short_description | truncatewords:70 }}<a href="{% url 'post' post.slug %}">More</a>

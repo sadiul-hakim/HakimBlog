@@ -2,10 +2,6 @@ from django.contrib import admin
 
 from .models import Blog, Category
 
-admin.site.site_title = "Hakim Blog"
-admin.site.site_header = "Hakim Blog"
-admin.site.index_title = "Hakim Blog"
-
 
 # Register your models here.
 @admin.register(Category)
@@ -33,7 +29,6 @@ class BlogAdmin(admin.ModelAdmin):
     list_display = (
         "title",
         "category",
-        "author",
         "status",
         "is_featured",
         "created_at",
@@ -44,7 +39,6 @@ class BlogAdmin(admin.ModelAdmin):
         "title",
         "slug",
         "category__name",
-        "author__username",
     )
     list_filter = (
         "category__name",

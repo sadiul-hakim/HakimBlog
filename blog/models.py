@@ -1,5 +1,4 @@
 from auditlog.registry import auditlog
-from django.contrib.auth.models import User
 from django.db import models
 from django_ckeditor_5.fields import CKEditor5Field
 
@@ -27,7 +26,6 @@ class Blog(models.Model):
     category = models.ForeignKey(
         Category, on_delete=models.CASCADE, related_name="blogs"
     )
-    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name="blogs")
     featured_image = models.ImageField(upload_to="uploads/%Y/%m/%d")
     short_description = models.TextField(max_length=500)
     blog_body = CKEditor5Field("Body", config_name="default")

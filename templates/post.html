@@ -11,7 +11,7 @@
 					<!-- Post title-->
 					<h1 class="fw-bolder mb-1">{{ post.title }}</h1>
 					<!-- Post meta content-->
-					<div class="text-muted fst-italic mb-2">Posted {{ post.created_at | timesince }} ago | <span class="text-primary">{{ post.author }}</span></div>
+					<div class="text-muted fst-italic mb-2">Posted {{ post.created_at | timesince }} ago</span></div>
 					<!-- Post category-->
 					<a class="badge bg-warning text-decoration-none text-light" href="#!">{{ post.category }}</a>
 				</header>
@@ -68,7 +68,7 @@
 						<div class="card border-0" >
 							<div class="card-body">
 								<h3><a class="text-dark text-decoration-none" href="{% url 'post' post.slug %}">{{post.title}}</a></h3>
-								<small class="mb-1 text-muted">{{post.created_at | timesince }} ago | {{post.author}}</small>
+								<small class="mb-1 text-muted">{{post.created_at | timesince }} ago</small>
 								<p class="card-text">{{post.short_description | truncatewords:30}}<a href="{% url 'post' post.slug %}">More</a></p>
 							</div>
 						</div>

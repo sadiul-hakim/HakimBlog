@@ -34,7 +34,7 @@
 						
 						{% if user.is_authenticated %}
 							<a class="lead text-decoration-none me-2" href="#">{{user}}</a>
-							{% if user|has_group:"Manager,Editor" %}
+							{% if user|has_group:"Manager,Editor" or user.is_superuser %}
 								<a class="text-muted text-decoration-none me-2" href="{% url 'admin:index' %}">Dashboard</a>
 							{% endif %}
 							<form method="post" action="{% url 'logout' %}" class="d-inline">
