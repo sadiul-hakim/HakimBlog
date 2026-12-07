@@ -1,8 +1,9 @@
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
-from .models import Blog, Category
+from .models import Blog, Category, Comment
 
 
 def home(request):
@@ -53,6 +54,7 @@ def posts_by_search(request):
 
 def post(request, slug):
     post = get_object_or_404(Blog.objects.select_related("category"), slug=slug)
+    comments = Comment.objects.filter(blog=post).order_by("-created_at")
     related_posts = (
         Blog.objects.select_related("category")
         .exclude(pk=post.id)
@@ -60,5 +62,25 @@ def post(request, slug):
         .order_by("-updated_at")[:5]
     )
 
-    context = {"post": post, "related_posts": related_posts}
+    context = {"post": post, "related_posts": related_posts, "comments": comments}
     return render(request, "post.html", context)
+
+
+@login_required
+def comment(request):
+    if request.method == "POST":
+        text = request.POST.get("comment")
+        slug = request.POST.get("slug")
+        post = get_object_or_404(Blog, slug=slug)
+        comment = Comment(user=request.user, blog=post, text=text)
+        comment.save()
+    return redirect("post", slug=slug)
+
+
+@login_required
+def delete_comment(request, id):
+    comment = get_object_or_404(Comment.objects.select_related("blog", "user"), id=id)
+    if comment.user == request.user:
+        comment.delete()
+
+    return redirect("post", slug=comment.blog.slug)

@@ -1,5 +1,6 @@
 from auditlog.registry import auditlog
 from django.db import models
+from django.contrib.auth.models import User
 from django_ckeditor_5.fields import CKEditor5Field
 
 
@@ -38,5 +39,18 @@ class Blog(models.Model):
         return f"{self.title}"
 
 
+class Comment(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="comments")
+    blog = models.ForeignKey(Blog, on_delete=models.CASCADE, related_name="comments")
+    text = models.TextField(max_length=250)
+    hidden = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user} commented {self.text} on {self.blog}"
+
+
 auditlog.register(Category)
 auditlog.register(Blog)
+auditlog.register(Comment)

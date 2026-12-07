@@ -236,6 +236,12 @@ JAZZMIN_SETTINGS = {
     "language_chooser": False,
     "topmenu_links": [
         {
+            "name": "Website",
+            "url": "home",
+            "permissions": ["auth.view_user"],
+            "icon": "fas fa-file-alt",
+        },
+        {
             "name": "Settings",
             "url": "admin:core_setting_changeList",
             "permissions": ["auth.view_user"],
@@ -248,12 +254,32 @@ JAZZMIN_SETTINGS = {
             "icon": "fas fa-file-alt",
         },
     ],
-    "icons": {},
+    "icons": {
+        # Audit log
+        "auditlog": "fas fa-history",
+        "auditlog.logentry": "fas fa-clipboard-list",
+        # Authentication and Authorization
+        "auth": "fas fa-shield-alt",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+        # Blog
+        "blog": "fas fa-blog",
+        "blog.blog": "fas fa-newspaper",
+        "blog.category": "fas fa-folder-open",
+        "blog.comment": "fas fa-comments",
+        # Core
+        "core": "fas fa-cogs",
+        "core.navigationlink": "fas fa-link",
+        "core.settings": "fas fa-sliders-h",
+    },
+    # Fallback for any model without an icon
+    "default_icon_parents": "fas fa-folder",
+    "default_icon_children": "far fa-circle",
     "changeform_format": "horizontal_tabs",
     "show_ui_builder": False,
     "related_modal_active": True,
     "copyright": "Sadi ul Hakim",
-    "search_model": ["blog.Blog", "auditlog.LogEntry"],
+    "search_model": ["blog.Blog", "blog.Comment", "auditlog.LogEntry"],
 }
 
 JAZZMIN_UI_TWEAKS = {

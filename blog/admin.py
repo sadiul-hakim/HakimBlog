@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Blog, Category
+from .models import Blog, Category, Comment
 
 
 # Register your models here.
@@ -54,3 +54,26 @@ class BlogAdmin(admin.ModelAdmin):
     list_per_page = 25
     list_max_show_all = 200
     show_full_result_count = False
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = (
+        "blog__title",
+        "user__username",
+        "text",
+        "hidden",
+        "created_at",
+        "updated_at",
+    )
+    search_fields = (
+        "text",
+        "blog__title",
+    )
+    list_filter = (
+        "updated_at",
+        "hidden",
+        "user__username",
+        "blog__title",
+    )
+    list_editable = ("hidden",)

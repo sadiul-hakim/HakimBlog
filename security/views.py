@@ -1,6 +1,7 @@
 from django.contrib import auth
 from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import redirect, render
+
 from .forms import RegistrationForm
 
 
@@ -14,7 +15,7 @@ def register(request):
         form = RegistrationForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("home")
+            return redirect("login")
     else:
         form = RegistrationForm()
 

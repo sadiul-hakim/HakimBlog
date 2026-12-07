@@ -24,15 +24,22 @@
 				<!-- Comments -->
 				
 				{% if comments %}
-					<h4>Comments ({{ comment_count }})</h4>
+					<h4>Comments ({{ comments.count }})</h4>
 					{% for comment in comments %}
 						<div class="card mt-1">
 							<div class="card-body">
-								<p class="card-text mb-0">{{ comment }}</p>
-								<span>
-									<small>By {{ comment.user }}</small>
-									<small>| {{ comment.created_at | timesince }} ago</small>
-								</span>
+								<div class="d-flex justify-content-between align-items-center">
+									<div>
+										<span class="lead text-warning m-0">{{ comment.user }}</span> |
+										<small class="text-muted">{{ comment.updated_at | timesince }} ago</small>
+									</div>
+									<div>
+										{% if comment.user == user %}
+										    <a href="{% url 'delete_comment' comment.id %}" title="delete" class="text-danger text-decoration-none">✖</a>
+										{% endif %}
+									</div>
+								</div>
+								<p class="card-text mb-0">{{ comment.text }}</p>
 							</div>
 						</div>
 					{% endfor %}
@@ -42,9 +49,10 @@
 				<br>
 				<div class="form-group">
 					{% if user.is_authenticated %}
-						<form action="" method="POST">
+						<form action="{% url 'comment' %}" method="POST">
 							{% csrf_token %}
 							<div class="form-group">
+								<input type="hidden" name="slug" id="slug" value="{{post.slug}}" />
 								<textarea name="comment" class="form-control" placeholder="Write your comment"></textarea>
 								<input type="submit" value="Submit" class="btn btn-primary mt-2">
 							</div>
@@ -58,7 +66,6 @@
 	</div>
 	<!-- Side widgets-->
 	<div class="col-12 col-md-4">
-		
 		<!-- Categories widget-->
 		<div class="mb-4 p-3">
 			<h4 class="font-italic text-warning">Related Post</h4>

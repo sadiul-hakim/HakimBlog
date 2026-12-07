@@ -10,4 +10,6 @@ urlpatterns = [
     ),
     path("search/", views.posts_by_search, name="posts_by_search"),
     path("post/<slug:slug>/", views.post, name="post"),
+    path("comment/", views.comment, name="comment"),
+    path("delete_comment/<int:id>/", views.delete_comment, name="delete_comment"),
 ]
