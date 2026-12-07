@@ -2,7 +2,6 @@ import random
 import uuid
 from io import BytesIO
 
-from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -32,13 +31,7 @@ class Command(BaseCommand):
         if count < 1:
             raise CommandError("Count must be greater than zero.")
 
-        User = get_user_model()
-
-        users = list(User.objects.all())
         categories = list(Category.objects.all())
-
-        if not users:
-            raise CommandError("Create at least one user first.")
 
         if not categories:
             raise CommandError("Create at least one category first.")
@@ -58,7 +51,6 @@ class Command(BaseCommand):
                     title=title,
                     slug=self.generate_slug(title),
                     category=random.choice(categories),
-                    author=random.choice(users),
                     short_description=fake.paragraph(nb_sentences=3),
                     blog_body=self.generate_html(),
                     status=random.choice(status_choices)[0],

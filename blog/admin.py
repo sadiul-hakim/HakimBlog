@@ -51,3 +51,6 @@ class BlogAdmin(admin.ModelAdmin):
         "status",
         "is_featured",
     )
+    list_per_page = 25
+    list_max_show_all = 200
+    show_full_result_count = False
