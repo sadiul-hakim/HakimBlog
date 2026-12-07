@@ -5,37 +5,37 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 ######### Development section ##########
-X_FRAME_OPTIONS = "SAMEORIGIN"
-# Production security settings
-DEBUG = True
+# X_FRAME_OPTIONS = "SAMEORIGIN"
+# # Production security settings
+# DEBUG = True
 
-# Generate a strong secret key
-SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
+# # Generate a strong secret key
+# SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
 
 ######### Development section ###########
 
 ######### Deploy section ###########
 
-# # Production security settings
-# DEBUG = False
+# Production security settings
+DEBUG = False
 
-# # Generate a strong secret key
-# SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
+# Generate a strong secret key
+SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
 
-# # HTTPS settings
-# SECURE_SSL_REDIRECT = True
+# HTTPS settings
+SECURE_SSL_REDIRECT = True
 
-# SECURE_HSTS_SECONDS = 31536000  # 1 year
-# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-# # Enable preload only if you understand its implications
-# # SECURE_HSTS_PRELOAD = True
+SECURE_HSTS_SECONDS = 31536000  # 1 year
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# Enable preload only if you understand its implications
+# SECURE_HSTS_PRELOAD = True
 
-# # Secure cookies
-# SESSION_COOKIE_SECURE = True
-# CSRF_COOKIE_SECURE = True
+# Secure cookies
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
 
-# # Prevent clickjacking
-# X_FRAME_OPTIONS = "DENY"
+# Prevent clickjacking
+X_FRAME_OPTIONS = "DENY"
 
 ######### Deploy section ends ###########
 
