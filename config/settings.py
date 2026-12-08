@@ -1,50 +1,56 @@
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-######### Development section ##########
-X_FRAME_OPTIONS = "SAMEORIGIN"
-# Production security settings
-DEBUG = True
-
-# Generate a strong secret key
-SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
-
-######### Development section ###########
-
-######### Deploy section ###########
-
-# Production security settings
-# DEBUG = False
-
-# # Generate a strong secret key
-# SECRET_KEY = "Zn6+fTl5TQMzZT+yxcRDCNk5GC84filkWr+HE6CjRBs="
-
-# # HTTPS settings
-# SECURE_SSL_REDIRECT = True
-
-# SECURE_HSTS_SECONDS = 31536000  # 1 year
-# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-# # Enable preload only if you understand its implications
-# # SECURE_HSTS_PRELOAD = True
-
-# # Secure cookies
-# SESSION_COOKIE_SECURE = True
-# CSRF_COOKIE_SECURE = True
-
-# # Prevent clickjacking
-# X_FRAME_OPTIONS = "DENY"
-
-######### Deploy section ends ###########
+# Load variables from the project-root .env file.
+load_dotenv(BASE_DIR / ".env")
 
 
-ALLOWED_HOSTS = ["*"]
+def env_bool(name, default=False):
+    """Read a boolean environment variable."""
+    return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
 
-INTERNAL_IPS = [
-    "127.0.0.1",
-]
+
+def env_list(name, default=""):
+    """Read a comma-separated environment variable."""
+    value = os.getenv(name, default)
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+# Core settings
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+DEBUG = env_bool("DJANGO_DEBUG", False)
+
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1",
+)
+
+CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+
+# Production security settings.
+SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", not DEBUG)
+SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_SECURE_HSTS_SECONDS", "0"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool(
+    "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", False
+)
+SECURE_HSTS_PRELOAD = env_bool("DJANGO_SECURE_HSTS_PRELOAD", False)
+
+SESSION_COOKIE_SECURE = env_bool("DJANGO_SESSION_COOKIE_SECURE", not DEBUG)
+CSRF_COOKIE_SECURE = env_bool("DJANGO_CSRF_COOKIE_SECURE", not DEBUG)
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+X_FRAME_OPTIONS = os.getenv(
+    "DJANGO_X_FRAME_OPTIONS",
+    "SAMEORIGIN" if DEBUG else "DENY",
+)
+
+INTERNAL_IPS = ["127.0.0.1"] if DEBUG else []
 
 # Application definition
 
@@ -56,7 +62,6 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "debug_toolbar",
     "django_ckeditor_5",
     "mamood_django_admin_log_viewer",
     "django_select2",
@@ -68,6 +73,9 @@ INSTALLED_APPS = [
     "security",
 ]
 
+if DEBUG:
+    INSTALLED_APPS.append("debug_toolbar")
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -77,9 +85,11 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "debug_toolbar.middleware.DebugToolbarMiddleware",
     "auditlog.middleware.AuditlogMiddleware",
 ]
+
+if DEBUG:
+    MIDDLEWARE.append("debug_toolbar.middleware.DebugToolbarMiddleware")
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
