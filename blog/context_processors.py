@@ -10,8 +10,8 @@ from .models import Blog, Category, Comment, PageView
 
 
 def get_categories(request):
-    categories = Category.objects.filter(enabled=True)
-    return {"categories": categories}
+    categories = Category.objects.filter(enabled=True)[:5]
+    return {"nav_categories": categories}
 
 
 def get_dashboard_home_data(request):

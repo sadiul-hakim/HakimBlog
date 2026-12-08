@@ -17,6 +17,12 @@ def home(request):
     return render(request, "home.html", context)
 
 
+def categories_page(request):
+    categories = Category.objects.filter(enabled=True)
+    context = {"categories": categories}
+    return render(request, "categories.html", context)
+
+
 def all_posts(request):
     posts_list = Blog.objects.filter(status=1).order_by("-updated_at")
 

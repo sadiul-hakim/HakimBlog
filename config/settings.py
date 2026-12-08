@@ -268,10 +268,11 @@ JAZZMIN_SETTINGS = {
         "blog.blog": "fas fa-newspaper",
         "blog.category": "fas fa-folder-open",
         "blog.comment": "fas fa-comments",
+        "blog.pageview": "fa fa-line-chart",
         # Core
         "core": "fas fa-cogs",
         "core.navigationlink": "fas fa-link",
-        "core.settings": "fas fa-sliders-h",
+        "core.setting": "fas fa-sliders-h",
     },
     # Fallback for any model without an icon
     "default_icon_parents": "fas fa-folder",

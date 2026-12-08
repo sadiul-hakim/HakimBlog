@@ -12,4 +12,5 @@ urlpatterns = [
     path("post/<slug:slug>/", views.post, name="post"),
     path("comment/", views.comment, name="comment"),
     path("delete_comment/<int:id>/", views.delete_comment, name="delete_comment"),
+    path("categories_page/", views.categories_page, name="categories_page"),
 ]

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}
+    Categories
+{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="row my-3 gap-2 flex-wrap">
+            {% for category in categories %}
+                <div class="col-auto card p-3 d-flex justify-content-center align-items-center bg-light">
+                    <a href="{% url 'posts_by_category' category.id %}"
+                        class="text-decoration-none lead text-dark">
+                        {{ category.name }}
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock  %}
