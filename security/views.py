@@ -3,6 +3,7 @@ from django.contrib import auth, messages
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.contrib.auth.tokens import default_token_generator
+from django.core.cache import cache
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
@@ -25,40 +26,7 @@ def register(request):
         if form.is_valid():
             user = form.save()
 
-            uid = urlsafe_base64_encode(force_bytes(user.pk))
-            token = default_token_generator.make_token(user)
-
-            # Generate verification URL
-            verification_url = request.build_absolute_uri(
-                reverse(
-                    "verify_email",
-                    kwargs={
-                        "uidb64": uid,
-                        "token": token,
-                    },
-                )
-            )
-
-            # Render HTML email
-            html_message = render_to_string(
-                "emails/verify_email.html",
-                {
-                    "user": user,
-                    "verification_url": verification_url,
-                },
-            )
-
-            # Generate plain-text fallback
-            plain_message = strip_tags(html_message)
-
-            send_mail(
-                subject="Verify your email address",
-                message=plain_message,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[user.email],
-                html_message=html_message,
-                fail_silently=False,
-            )
+            send_verification_email(request, user)
 
             messages.success(
                 request,
@@ -136,3 +104,64 @@ def verify_email(request, uidb64, token):
     messages.error(request, "Your verification link is invalid or has expired.")
 
     return redirect("register")
+
+
+def send_verification_email(request, user):
+
+    uid = urlsafe_base64_encode(force_bytes(user.pk))
+    token = default_token_generator.make_token(user)
+
+    verification_url = request.build_absolute_uri(
+        reverse(
+            "verify_email",
+            kwargs={
+                "uidb64": uid,
+                "token": token,
+            },
+        )
+    )
+
+    html_message = render_to_string(
+        "emails/verify_email.html",
+        {
+            "user": user,
+            "verification_url": verification_url,
+        },
+    )
+
+    send_mail(
+        subject="Verify your email address",
+        message=strip_tags(html_message),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[user.email],
+        html_message=html_message,
+        fail_silently=False,
+    )
+
+
+def resend_verification(request):
+
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    if request.method == "POST":
+        email = request.POST.get("email", "").strip()
+
+        user = User.objects.filter(email__iexact=email).first()
+
+        if user and not user.is_active:
+            # Prevent repeated email requests within 60 seconds.
+            cache_key = f"verification_resend:{user.pk}"
+
+            if cache.add(cache_key, True, timeout=60):
+                send_verification_email(request, user)
+
+        messages.success(
+            request,
+            "If an unverified account exists with that email, "
+            "a verification link will be sent. Please check your inbox.",
+        )
+
+        return redirect("resend_verification")
+
+    return render(request, "resend_verification.html")
