@@ -54,7 +54,7 @@ def posts_by_search(request):
 
 def post(request, slug):
     post = get_object_or_404(Blog.objects.select_related("category"), slug=slug)
-    comments = Comment.objects.filter(blog=post).order_by("-created_at")
+    comments = Comment.objects.filter(blog=post, hidden=False).order_by("-created_at")
     related_posts = (
         Blog.objects.select_related("category")
         .exclude(pk=post.id)
