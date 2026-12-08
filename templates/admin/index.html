@@ -1,62 +1,225 @@
+
 {% extends 'admin/index.html' %}
 {% load group_tags %}
+
 {% block extrahead %}
-	{{ block.super }}
+    {{ block.super }}
 {% endblock %}
+
 {% block content %}
-	<div class="row">
-		<div class="col-md-2">
-			<div class="card">
-				<div class="card-header d-flex justify-content-center align-items-center">
-					ALL CATEGORIES
-				</div>
-				<div class="card-body d-flex justify-content-center align-items-center">
-					<a class="lead" href="{% url 'admin:blog_category_changelist' %}">{{widgets.categories}}</a>
-				</div>
-			</div>
-		</div>
-		<div class="col-md-2">
-			<div class="card">
-				<div class="card-header d-flex justify-content-center align-items-center">
-					ALL POST
-				</div>
-				<div class="card-body d-flex justify-content-center align-items-center">
-					<a class="lead" href="{% url 'admin:blog_blog_changelist' %}"> {{widgets.blogs}}</a>
-				</div>
-			</div>
-		</div>
-		<div class="col-md-2">
-			<div class="card">
-				<div class="card-header d-flex justify-content-center align-items-center">
-					ALL COMMENTS
-				</div>
-				<div class="card-body d-flex justify-content-center align-items-center">
-					<a class="lead" href="{% url 'admin:blog_comment_changelist' %}"> {{widgets.comments}}</a>
-				</div>
-			</div>
-		</div>
-		{% if user|has_group:"Manager" or user.is_superuser %}
-			<div class="col-md-2">
-				<div class="card">
-					<div class="card-header d-flex justify-content-center align-items-center">
-						ALL USERS
-					</div>
-					<div class="card-body d-flex justify-content-center align-items-center">
-						<a class="lead" href="{% url 'admin:auth_user_changelist' %}"> {{widgets.users}}</a>
-					</div>
-				</div>
-			</div>
-			<div class="col-md-2">
-				<div class="card">
-					<div class="card-header d-flex justify-content-center align-items-center">
-						ALL LOG ENTRIES
-					</div>
-					<div class="card-body d-flex justify-content-center align-items-center">
-						<a class="lead" href="{% url 'admin:auditlog_logentry_changelist' %}"> {{widgets.log_entries}}</a>
-					</div>
-				</div>
-			</div>
-			
-		{% endif %}
-	</div>
+
+<div class="container-fluid">
+
+    <!-- EXISTING STATISTICS -->
+    <h5 class="mb-3">General Overview</h5>
+
+    <div class="row">
+
+        <div class="col-md-2 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    ALL CATEGORIES
+                </div>
+                <div class="card-body text-center">
+                    <a class="lead" href="{% url 'admin:blog_category_changelist' %}">
+                        {{ widgets.categories }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    ALL POSTS
+                </div>
+                <div class="card-body text-center">
+                    <a class="lead" href="{% url 'admin:blog_blog_changelist' %}">
+                        {{ widgets.blogs }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    ALL COMMENTS
+                </div>
+                <div class="card-body text-center">
+                    <a class="lead" href="{% url 'admin:blog_comment_changelist' %}">
+                        {{ widgets.comments }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% if user|has_group:"Manager" or user.is_superuser %}
+
+            <div class="col-md-2 col-sm-6 mb-3">
+                <div class="card">
+                    <div class="card-header text-center">
+                        ALL USERS
+                    </div>
+                    <div class="card-body text-center">
+                        <a class="lead" href="{% url 'admin:auth_user_changelist' %}">
+                            {{ widgets.users }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6 mb-3">
+                <div class="card">
+                    <div class="card-header text-center">
+                        ALL LOG ENTRIES
+                    </div>
+                    <div class="card-body text-center">
+                        <a class="lead" href="{% url 'admin:auditlog_logentry_changelist' %}">
+                            {{ widgets.log_entries }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- TRAFFIC OVERVIEW -->
+    <h5 class="mt-4 mb-3">Traffic Overview</h5>
+
+    <div class="row">
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    PAGE VIEWS TODAY
+                </div>
+                <div class="card-body text-center">
+                    <h3>{{ widgets.page_views_today }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    UNIQUE VISITORS TODAY
+                </div>
+                <div class="card-body text-center">
+                    <h3>{{ widgets.unique_visitors_today }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    REGISTERED VISITORS
+                </div>
+                <div class="card-body text-center">
+                    <h3>{{ widgets.registered_visitors_today }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card">
+                <div class="card-header text-center">
+                    ANONYMOUS VISITORS
+                </div>
+                <div class="card-body text-center">
+                    <h3>{{ widgets.anonymous_visitors_today }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- TOP VISITED PAGES -->
+    <h5 class="mt-4 mb-3">Top Visited Pages (Last 30 Days)</h5>
+
+    <div class="card mb-4">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Page URL</th>
+                            <th class="text-right">Page Views</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for page in widgets.top_pages %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ page.path }}</td>
+                                <td class="text-right">
+                                    {{ page.views }}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    No traffic data available yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- DAILY TRAFFIC -->
+    <h5 class="mt-4 mb-3">Daily Traffic (Last 30 Days)</h5>
+
+    <div class="card mb-4">
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Page Views</th>
+                            <th>Unique Visitors</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for day in widgets.daily_traffic %}
+                            <tr>
+                                <td>{{ day.date|date:"M d, Y" }}</td>
+                                <td>{{ day.views }}</td>
+                                <td>{{ day.visitors }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center">
+                                    No traffic data available yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
 {% endblock %}
