@@ -1,6 +1,6 @@
 from auditlog.registry import auditlog
-from django.db import models
 from django.contrib.auth.models import User
+from django.db import models
 from django_ckeditor_5.fields import CKEditor5Field
 
 
@@ -49,6 +49,37 @@ class Comment(models.Model):
 
     def __str__(self):
         return f"{self.user} commented {self.text} on {self.blog}"
+
+
+from django.conf import settings
+from django.db import models
+
+
+class PageView(models.Model):
+    visitor_id = models.UUIDField(db_index=True)
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="page_views",
+    )
+
+    path = models.CharField(max_length=500, db_index=True)
+
+    referrer = models.URLField(
+        max_length=1000,
+        blank=True,
+    )
+
+    viewed_at = models.DateTimeField(
+        auto_now_add=True,
+        db_index=True,
+    )
+
+    class Meta:
+        ordering = ["-viewed_at"]
 
 
 auditlog.register(Category)

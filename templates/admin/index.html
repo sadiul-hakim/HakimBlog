@@ -5,7 +5,7 @@
 {% endblock %}
 {% block content %}
 	<div class="row">
-		<div class="col-md-3">
+		<div class="col-md-2">
 			<div class="card">
 				<div class="card-header d-flex justify-content-center align-items-center">
 					ALL CATEGORIES
@@ -15,7 +15,7 @@
 				</div>
 			</div>
 		</div>
-		<div class="col-md-3">
+		<div class="col-md-2">
 			<div class="card">
 				<div class="card-header d-flex justify-content-center align-items-center">
 					ALL POST
@@ -25,8 +25,18 @@
 				</div>
 			</div>
 		</div>
+		<div class="col-md-2">
+			<div class="card">
+				<div class="card-header d-flex justify-content-center align-items-center">
+					ALL COMMENTS
+				</div>
+				<div class="card-body d-flex justify-content-center align-items-center">
+					<a class="lead" href="{% url 'admin:blog_comment_changelist' %}"> {{widgets.comments}}</a>
+				</div>
+			</div>
+		</div>
 		{% if user|has_group:"Manager" or user.is_superuser %}
-			<div class="col-md-3">
+			<div class="col-md-2">
 				<div class="card">
 					<div class="card-header d-flex justify-content-center align-items-center">
 						ALL USERS
@@ -36,7 +46,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-md-3">
+			<div class="col-md-2">
 				<div class="card">
 					<div class="card-header d-flex justify-content-center align-items-center">
 						ALL LOG ENTRIES

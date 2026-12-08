@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Blog, Category, Comment
+from .models import Blog, Category, Comment, PageView
 
 
 # Register your models here.
@@ -77,3 +77,45 @@ class CommentAdmin(admin.ModelAdmin):
         "blog__title",
     )
     list_editable = ("hidden",)
+
+
+@admin.register(PageView)
+class PageViewAdmin(admin.ModelAdmin):
+    list_display = (
+        "path",
+        "visitor_id",
+        "get_visitor",
+        "referrer",
+        "viewed_at",
+    )
+
+    list_filter = ("viewed_at",)
+
+    search_fields = (
+        "path",
+        "visitor_id",
+        "user__username",
+        "user__email",
+        "referrer",
+    )
+
+    date_hierarchy = "viewed_at"
+
+    ordering = ("-viewed_at",)
+
+    list_per_page = 50
+
+    readonly_fields = (
+        "visitor_id",
+        "user",
+        "path",
+        "referrer",
+        "viewed_at",
+    )
+
+    @admin.display(description="Visitor", ordering="user__username")
+    def get_visitor(self, obj):
+        if obj.user:
+            return f"{obj.user.username} (Registered)"
+
+        return "Anonymous"
