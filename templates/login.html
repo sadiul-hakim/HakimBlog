@@ -3,11 +3,22 @@
     Login Page
 {% endblock %}
 {% block content %}
-{% load crispy_forms_tags %}
+    {% load crispy_forms_tags %}
     <div class="container mt-5">
         <div class="row">
             <h1 class="text-center">Sign In</h1>
             <div class="col-12 col-md-6 mx-auto mb-3">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show my-2">
+                            {{ message }}
+                            <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
                 <form class="card p-3 border-0" method="post" action="{% url 'login' %}">
                     {% csrf_token %}
                     {{ form | crispy }}
